@@ -1,5 +1,5 @@
 {
-  "updated_at": 1798680201,
+  "updated_at": 1798680208,
   "issued_keys": [
     {
       "key": "CMPRO-6B370009-0018D2-CE8795E57651",
@@ -12,5 +12,7 @@
       "status": "active"
     }
   ],
-  "revoked_keys": []
+  "revoked_keys": [
+    "CMPRO-6B34CC04-F127C7-8006696CE8B9"
+  ]
 }
