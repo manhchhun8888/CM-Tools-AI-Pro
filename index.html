@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CM Tools AI Pro V.1.0 — Admin License Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Khmer', system-ui, -apple-system, sans-serif;
+      background: #0a0e17;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header {
+      background: #0f1523;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22d3ee, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 18px;
+      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.25);
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #090d16;
+      border: 1px solid #1e293b;
+      color: #38bdf8;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .dot.offline {
+      background: #f59e0b;
+    }
+
+    .card {
+      background: #0d1320;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      background: #090d16;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: #f8fafc;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input:focus {
+      border-color: #06b6d4;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s, transform 0.1s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+    }
+
+    .btn-emerald {
+      background: #059669;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(225, 29, 72, 0.18);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.4);
+    }
+
+    .btn-danger:hover {
+      background: rgba(225, 29, 72, 0.32);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #111827;
+      border: 1px solid #1e293b;
+      color: #cbd5e1;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .preset-btn.active {
+      background: rgba(6, 182, 212, 0.2);
+      border-color: #22d3ee;
+      color: #67e8f9;
+    }
+
+    .custom-dur {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .output-box {
+      background: #090d16;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .key-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #34d399;
+      word-break: break-all;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      background: #090d16;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    th {
+      background: #111827;
+      color: #94a3b8;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #1e293b;
+      color: #e2e8f0;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-active {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .badge-expired {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-revoked {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fb7185;
+      border: 1px solid rgba(244, 63, 94, 0.4);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">⚡</div>
+        <div>
+          <h1>CM Tools AI Pro V.1.0 — Admin License Manager</h1>
+          <p>បង្កើត Key សម្រាប់ Device នីមួយៗ (១ Key = ១ Device) និងតាមដាន/លុប Key</p>
+        </div>
+      </div>
+      <div class="pill" id="connPill">
+        <span class="dot offline" id="connDot"></span>
+        <span id="connText">Offline Mode (LocalStorage)</span>
+      </div>
+    </div>
+
+    <!-- GITHUB CLOUD SYNC -->
+    <div class="card" style="padding:14px 18px;">
+      <div class="card-title" style="cursor:pointer;" onclick="toggleGhPanel()">
+        <span>☁️ ភ្ជាប់ GitHub Sync ពីចម្ងាយ (licenses.json)</span>
+        <span id="ghToggleHint" style="font-size:11px; color:#94a3b8;">បិទ/បើកការកំណត់ ▾</span>
+      </div>
+      <div id="ghPanel" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="grid-2">
+          <div class="field">
+            <label>GitHub Repo (Owner/Repo)</label>
+            <input id="ghRepoInput" class="mono" value="manhchhun8888/CM-Tools-AI-Pro" placeholder="username/repo-name" />
+          </div>
+          <div class="field">
+            <label>Branch &amp; File Path</label>
+            <div class="input-row">
+              <input id="ghBranchInput" class="mono" value="main" style="max-width:110px;" placeholder="main" />
+              <input id="ghPathInput" class="mono" value="licenses.json" placeholder="licenses.json" />
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>GitHub Personal Access Token (PAT - រក្សាទុកតែក្នុង Browser របស់ Admin ប៉ុណ្ណោះ)</label>
+          <div class="input-row">
+            <input id="ghTokenInput" type="password" class="mono"
+              placeholder="ghp_xxxxxxxxxxxxxxxxxxxx ឬ github_pat_..." />
+            <button class="btn btn-secondary" onclick="pasteGhToken()">📋 Paste</button>
+            <button class="btn btn-primary" onclick="connectGitHub()">☁️ ភ្ជាប់ &amp; Sync</button>
+          </div>
+        </div>
+        <div id="ghStatusMsg" style="font-size:11px; color:#94a3b8;"></div>
+      </div>
+    </div>
+
+    <!-- KEY GENERATOR -->
+    <div class="card">
+      <div class="card-title">
+        <span>🔑 បង្កើត License Key ថ្មី (Admin Activate Key)</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>Device ID របស់ User (១ Key ប្រើបានតែ ១ Device)</label>
+          <div class="input-row">
+            <input id="devInput" class="mono" placeholder="CM-XXXX-XXXX-XXXX" />
+            <button class="btn btn-secondary" onclick="pasteDeviceId()">📋 Paste</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>ឈ្មោះ User / កំណត់ចំណាំ (Device Label)</label>
+          <input id="labelInput" placeholder="ឧ. ភ្ញៀវ A - កុំព្យូទ័រ ១" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>ជ្រើសរយៈពេលប្រើប្រាស់ (Duration)</label>
+        <div class="presets">
+          <button class="preset-btn" onclick="selectPreset(1, 0, 0, false, this)">1 ថ្ងៃ</button>
+          <button class="preset-btn" onclick="selectPreset(7, 0, 0, false, this)">7 ថ្ងៃ</button>
+          <button class="preset-btn" onclick="selectPreset(30, 0, 0, false, this)">30 ថ្ងៃ</button>
+          <button class="preset-btn active" onclick="selectPreset(100, 0, 0, false, this)">100 ថ្ងៃ</button>
+          <button class="preset-btn" onclick="selectPreset(365, 0, 0, false, this)">365 ថ្ងៃ</button>
+          <button class="preset-btn" onclick="selectPreset(0, 0, 0, true, this)">∞ LifeTime (ជារៀងរហូត)</button>
+        </div>
+      </div>
+
+      <div class="custom-dur" id="customDurBox">
+        <div class="field">
+          <label>ចំនួនថ្ងៃ (Days)</label>
+          <input id="daysInput" type="number" min="0" value="100" oninput="isLifetime=false; updatePresetUI()" />
+        </div>
+        <div class="field">
+          <label>ម៉ោង (Hours)</label>
+          <input id="hoursInput" type="number" min="0" max="23" value="0"
+            oninput="isLifetime=false; updatePresetUI()" />
+        </div>
+        <div class="field">
+          <label>នាទី (Minutes)</label>
+          <input id="minsInput" type="number" min="0" max="59" value="0" oninput="isLifetime=false; updatePresetUI()" />
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-primary" style="padding:11px 22px; font-size:13px;" onclick="generateKey()">
+          ⚡ បង្កើត License Key
+        </button>
+        <span id="genError" style="color:#fb7185; font-size:12px;"></span>
+      </div>
+
+      <div class="output-box" id="resultBox" style="display:none;">
+        <div>
+          <div style="font-size:11px; color:#94a3b8; margin-bottom:3px;">License Key ដែលបានបង្កើត (ផ្ញើឱ្យ User)៖</div>
+          <div class="key-text mono" id="generatedKeyText"></div>
+        </div>
+        <button class="btn btn-emerald" id="copyGenBtn"
+          onclick="copyText(document.getElementById('generatedKeyText').textContent, this)">
+          📋 Copy Key
+        </button>
+      </div>
+    </div>
+
+    <!-- DEVICE & KEY TRACKING TABLE -->
+    <div class="card">
+      <div class="card-title">
+        <span>📱 បញ្ជីតាមដាន Device User & Key (<span id="keyCount">0</span>)</span>
+        <button class="btn btn-secondary" onclick="syncFromBackend()">🔄 Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Device ID</th>
+              <th>ឈ្មោះ User</th>
+              <th>License Key</th>
+              <th>រយៈពេល</th>
+              <th>ផុតកំណត់</th>
+              <th>ស្ថានភាព</th>
+              <th>សកម្មភាព</th>
+            </tr>
+          </thead>
+          <tbody id="keysTbody">
+            <tr>
+              <td colspan="8" style="text-align:center; color:#64748b; padding:24px;">មិនទាន់មាន Key ទេ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECRET = "CM_TOOLS_AI_PRO_V1_LICENSE_SECRET_2026_KH";
+    const API_BASE = "http://127.0.0.1:8765";
+    const STORAGE_KEY = "cm_tools_admin_keys_v1";
+    const REVOKED_STORAGE_KEY = "cm_tools_admin_revoked_v1";
+    const GH_CFG_KEY = "cm_tools_gh_cfg_v1";
+    let isLifetime = false;
+    let backendOnline = false;
+    let githubConnected = false;
+    let currentSha = null;
+
+    // Pure-JS HMAC-SHA256 so index.html works identically on file:/// AND http://
+    const sha256Bytes = (() => {
+      const K = new Uint32Array([
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+      ]);
+      const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+      return (msgBytes) => {
+        const l = msgBytes.length;
+        const padLen = ((l + 9 + 63) >> 6) << 6;
+        const buf = new Uint8Array(padLen);
+        buf.set(msgBytes);
+        buf[l] = 0x80;
+        const dv = new DataView(buf.buffer);
+        dv.setUint32(padLen - 4, l * 8, false);
+        dv.setUint32(padLen - 8, Math.floor((l * 8) / 0x100000000), false);
+        const H = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+        const W = new Uint32Array(64);
+        for (let i = 0; i < padLen; i += 64) {
+          for (let j = 0; j < 16; j++) W[j] = dv.getUint32(i + j * 4, false);
+          for (let j = 16; j < 64; j++) {
+            const s0 = rotr(7, W[j - 15]) ^ rotr(18, W[j - 15]) ^ (W[j - 15] >>> 3);
+            const s1 = rotr(17, W[j - 2]) ^ rotr(19, W[j - 2]) ^ (W[j - 2] >>> 10);
+            W[j] = (W[j - 16] + s0 + W[j - 7] + s1) >>> 0;
+          }
+          let [a, b, c, d, e, f, g, h] = H;
+          for (let j = 0; j < 64; j++) {
+            const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+            const ch = (e & f) ^ (~e & g);
+            const temp1 = (h + S1 + ch + K[j] + W[j]) >>> 0;
+            const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + temp1) >>> 0;
+            d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+          }
+          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+        }
+        const out = new Uint8Array(32);
+        const odv = new DataView(out.buffer);
+        for (let i = 0; i < 8; i++) odv.setUint32(i * 4, H[i], false);
+        return out;
+      };
+    })();
+
+    function hmacSha256Hex(keyStr, msgStr) {
+      const enc = new TextEncoder();
+      let key = enc.encode(keyStr);
+      if (key.length > 64) key = sha256Bytes(key);
+      const oPad = new Uint8Array(64).fill(0x5c);
+      const iPad = new Uint8Array(64).fill(0x36);
+      for (let i = 0; i < key.length; i++) {
+        oPad[i] ^= key[i];
+        iPad[i] ^= key[i];
+      }
+      const msg = enc.encode(msgStr);
+      const inner = new Uint8Array(64 + msg.length);
+      inner.set(iPad);
+      inner.set(msg, 64);
+      const innerHash = sha256Bytes(inner);
+      const outer = new Uint8Array(64 + 32);
+      outer.set(oPad);
+      outer.set(innerHash, 64);
+      return Array.from(sha256Bytes(outer)).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function selectPreset(d, h, m, life, btn) {
+      isLifetime = life;
+      document.getElementById('daysInput').value = d;
+      document.getElementById('hoursInput').value = h;
+      document.getElementById('minsInput').value = m;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('customDurBox').style.opacity = life ? '0.4' : '1';
+    }
+
+    function updatePresetUI() {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('customDurBox').style.opacity = isLifetime ? '0.4' : '1';
+    }
+
+    async function pasteDeviceId() {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (txt) document.getElementById('devInput').value = txt.trim();
+      } catch { }
+    }
+
+    function copyText(text, btnEl) {
+      navigator.clipboard.writeText(text).then(() => {
+        if (!btnEl) return;
+        const old = btnEl.innerHTML;
+        btnEl.innerHTML = '✓ Copied';
+        setTimeout(() => { btnEl.innerHTML = old; }, 1400);
+      }).catch(() => { });
+    }
+
+    function loadLocalRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalRecords(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function loadLocalRevoked() {
+      try {
+        return JSON.parse(localStorage.getItem(REVOKED_STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalRevoked(list) {
+      localStorage.setItem(REVOKED_STORAGE_KEY, JSON.stringify(Array.from(new Set(list))));
+    }
+
+    function toggleGhPanel() {
+      const p = document.getElementById('ghPanel');
+      p.style.display = p.style.display === 'none' ? 'flex' : 'none';
+    }
+
+    async function pasteGhToken() {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (txt) document.getElementById('ghTokenInput').value = txt.trim();
+      } catch { }
+    }
+
+    function getGhConfig() {
+      return {
+        repo: (document.getElementById('ghRepoInput').value || 'manhchhun8888/CM-Tools-AI-Pro').trim(),
+        branch: (document.getElementById('ghBranchInput').value || 'main').trim(),
+        path: (document.getElementById('ghPathInput').value || 'licenses.json').trim(),
+        token: (document.getElementById('ghTokenInput').value || '').trim(),
+      };
+    }
+
+    function saveGhConfig(cfg) {
+      localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
+    }
+
+    function loadGhConfig() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
+        if (cfg.repo) document.getElementById('ghRepoInput').value = cfg.repo;
+        if (cfg.branch) document.getElementById('ghBranchInput').value = cfg.branch;
+        if (cfg.path) document.getElementById('ghPathInput').value = cfg.path;
+        if (cfg.token) document.getElementById('ghTokenInput').value = cfg.token;
+      } catch { }
+    }
+
+    function setGhMsg(msg, isErr = false) {
+      const el = document.getElementById('ghStatusMsg');
+      el.style.color = isErr ? '#fb7185' : '#34d399';
+      el.textContent = msg;
+    }
+
+    function utf8ToB64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function b64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function fetchFromGitHub(cfg) {
+      if (!cfg.repo || !cfg.token) return null;
+      const url = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}?ref=${encodeURIComponent(cfg.branch)}&_=${Date.now()}`;
+      const res = await fetch(url, {
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          Accept: 'application/vnd.github+json',
+        },
+      });
+      if (res.status === 404) {
+        currentSha = null;
+        return { issued_keys: loadLocalRecords(), revoked_keys: loadLocalRevoked(), _isNew: true };
+      }
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      currentSha = data.sha;
+      const parsed = JSON.parse(b64ToUtf8(data.content || 'e30='));
+      return {
+        issued_keys: Array.isArray(parsed.issued_keys) ? parsed.issued_keys : [],
+        revoked_keys: Array.isArray(parsed.revoked_keys) ? parsed.revoked_keys : [],
+      };
+    }
+
+    async function pushToGitHub(issuedKeys, revokedKeys, message) {
+      const cfg = getGhConfig();
+      if (!cfg.repo || !cfg.token) return false;
+      const url = `https://api.github.com/repos/${cfg.repo}/contents/${cfg.path}`;
+      const payloadObj = {
+        updated_at: Math.floor(Date.now() / 1000),
+        issued_keys: issuedKeys,
+        revoked_keys: Array.from(new Set(revokedKeys)),
+      };
+      const body = {
+        message: message || 'Update licenses.json from CM Tools Admin',
+        content: utf8ToB64(JSON.stringify(payloadObj, null, 2) + '\n'),
+        branch: cfg.branch,
+      };
+      if (currentSha) body.sha = currentSha;
+
+      let res = await fetch(url, {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(body),
+      });
+
+      if (res.status === 409) {
+        await fetchFromGitHub(cfg);
+        if (currentSha) body.sha = currentSha;
+        res = await fetch(url, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${cfg.token}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(body),
+        });
+      }
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub Push HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      if (data.content && data.content.sha) currentSha = data.content.sha;
+      githubConnected = true;
+      setOnline(backendOnline);
+      setGhMsg(`✓ បានរក្សាទុកទៅ GitHub (${cfg.repo}/${cfg.path}) រួចរាល់!`);
+      return true;
+    }
+
+    async function connectGitHub() {
+      const cfg = getGhConfig();
+      if (!cfg.token) {
+        setGhMsg('សូមបញ្ចូល GitHub Token (PAT) ជាមុនសិន!', true);
+        return;
+      }
+      saveGhConfig(cfg);
+      setGhMsg('កំពុងភ្ជាប់ទៅ GitHub...');
+      try {
+        const remote = await fetchFromGitHub(cfg);
+        githubConnected = true;
+        saveLocalRecords(remote.issued_keys);
+        saveLocalRevoked(remote.revoked_keys);
+        if (remote._isNew) {
+          await pushToGitHub(remote.issued_keys, remote.revoked_keys, 'Initialize licenses.json');
+        } else {
+          setGhMsg(`✓ ភ្ជាប់ GitHub ជោគជ័យ! (${cfg.repo}) — មាន ${remote.issued_keys.length} Keys`);
+        }
+        setOnline(backendOnline);
+        renderTable(remote.issued_keys);
+      } catch (e) {
+        githubConnected = false;
+        setOnline(backendOnline);
+        setGhMsg(`✗ ភ្ជាប់ GitHub មិនបានទេ៖ ${e.message}`, true);
+      }
+    }
+
+    async function generateKey() {
+      const errEl = document.getElementById('genError');
+      errEl.textContent = '';
+      const devId = document.getElementById('devInput').value.trim().toUpperCase();
+      const label = document.getElementById('labelInput').value.trim();
+
+      if (!/^CM-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{4}$/.test(devId)) {
+        errEl.textContent = 'សូមបញ្ចូល Device ID ឱ្យត្រឹមត្រូវ (ឧ. CM-A1B2-C3D4-E5F6)';
+        return;
+      }
+
+      const now = Math.floor(Date.now() / 1000);
+      let expCode = 'LIFE';
+      let expiresAt = null;
+      let durLabel = '∞ LifeTime';
+
+      if (!isLifetime) {
+        const days = Math.max(0, parseInt(document.getElementById('daysInput').value || '0', 10));
+        const hours = Math.max(0, parseInt(document.getElementById('hoursInput').value || '0', 10));
+        const mins = Math.max(0, parseInt(document.getElementById('minsInput').value || '0', 10));
+        const totalSec = days * 86400 + hours * 3600 + mins * 60;
+        if (totalSec <= 0) {
+          errEl.textContent = 'សូមកំណត់រយៈពេលយ៉ាងតិច ១ នាទី ឬជ្រើស LifeTime';
+          return;
+        }
+        expiresAt = now + totalSec;
+        expCode = expiresAt.toString(16).toUpperCase();
+        const parts = [];
+        if (days) parts.push(`${days} ថ្ងៃ`);
+        if (hours) parts.push(`${hours} ម៉ោង`);
+        if (mins) parts.push(`${mins} នាទី`);
+        durLabel = parts.join(' ');
+      }
+
+      const randBytes = new Uint8Array(3);
+      crypto.getRandomValues(randBytes);
+      const nonce = Array.from(randBytes).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+      const sig = hmacSha256Hex(SECRET, `${devId}|${expCode}|${nonce}`).slice(0, 12);
+      const fullKey = `CMPRO-${expCode}-${nonce}-${sig}`;
+
+      document.getElementById('generatedKeyText').textContent = fullKey;
+      document.getElementById('resultBox').style.display = 'flex';
+
+      const entry = {
+        key: fullKey,
+        device_id: devId,
+        label: label || 'User Device',
+        duration_label: durLabel,
+        is_lifetime: isLifetime,
+        expires_at: expiresAt,
+        created_at: now,
+        status: 'active',
+      };
+
+      const local = loadLocalRecords().filter(x => x.key !== fullKey);
+      local.unshift(entry);
+      saveLocalRecords(local);
+      const revoked = loadLocalRevoked();
+
+      if (getGhConfig().token) {
+        try {
+          await pushToGitHub(local, revoked, `Add license for ${devId}`);
+        } catch (e) {
+          setGhMsg(`✗ មិនអាច Push ទៅ GitHub បានទេ៖ ${e.message}`, true);
+        }
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/api/license/admin/record`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(entry),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setOnline(true);
+          renderTable(data.issued_keys || local);
+          return;
+        }
+      } catch { }
+      renderTable(local);
+    }
+
+    async function revokeOrDeleteKey(key, removeFromList) {
+      const local = loadLocalRecords();
+      const updated = removeFromList
+        ? local.filter(x => x.key !== key)
+        : local.map(x => (x.key === key ? { ...x, status: 'revoked' } : x));
+      saveLocalRecords(updated);
+
+      const revoked = loadLocalRevoked();
+      revoked.push(key);
+      saveLocalRevoked(revoked);
+
+      if (getGhConfig().token) {
+        try {
+          await pushToGitHub(updated, loadLocalRevoked(), `Revoke license ${key.slice(0, 14)}`);
+        } catch (e) {
+          setGhMsg(`✗ មិនអាចលុបលើ GitHub បានទេ៖ ${e.message}`, true);
+        }
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/api/license/admin/revoke`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ key, remove_from_list: removeFromList }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setOnline(true);
+          renderTable(data.issued_keys || updated);
+          return;
+        }
+      } catch { }
+      renderTable(updated);
+    }
+
+    function setOnline(ok) {
+      backendOnline = ok;
+      const dot = document.getElementById('connDot');
+      const txt = document.getElementById('connText');
+      if (githubConnected) {
+        dot.className = 'dot';
+        txt.textContent = `GitHub Synced (${getGhConfig().repo})`;
+      } else if (ok) {
+        dot.className = 'dot';
+        txt.textContent = 'Connected to CM Tools Backend';
+      } else {
+        dot.className = 'dot offline';
+        txt.textContent = 'Offline Mode (LocalStorage)';
+      }
+    }
+
+    function fmtDate(ts) {
+      if (!ts) return 'គ្មានដែនកំណត់';
+      return new Date(ts * 1000).toLocaleString();
+    }
+
+    function renderTable(items) {
+      const now = Math.floor(Date.now() / 1000);
+      const tbody = document.getElementById('keysTbody');
+      document.getElementById('keyCount').textContent = items.length;
+      if (!items.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#64748b; padding:24px;">មិនទាន់មាន Key ទេ</td></tr>';
+        return;
+      }
+      tbody.innerHTML = items.map((item, idx) => {
+        let st = item.status || 'active';
+        if (st !== 'revoked' && !item.is_lifetime && item.expires_at && item.expires_at <= now) {
+          st = 'expired';
+        }
+        const badgeCls = st === 'revoked' ? 'badge-revoked' : st === 'expired' ? 'badge-expired' : 'badge-active';
+        const stText = st === 'revoked' ? 'បានលុប/បិទ' : st === 'expired' ? 'ផុតកំណត់' : 'កំពុងប្រើ';
+        return `
+          <tr>
+            <td class="mono">${idx + 1}</td>
+            <td class="mono" style="color:#38bdf8; font-weight:600;">${item.device_id}</td>
+            <td>${item.label || '-'}</td>
+            <td class="mono" style="font-size:11px; color:#34d399;">${item.key}</td>
+            <td>${item.duration_label || (item.is_lifetime ? '∞ LifeTime' : '-')}</td>
+            <td style="font-size:11px; color:#94a3b8;">${fmtDate(item.expires_at)}</td>
+            <td><span class="badge ${badgeCls}">${stText}</span></td>
+            <td>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-secondary" style="padding:5px 9px; font-size:11px;" onclick="copyText('${item.key}', this)">Copy</button>
+                <button class="btn btn-danger" style="padding:5px 9px; font-size:11px;" onclick="revokeOrDeleteKey('${item.key}', true)">លុប Key</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function syncFromBackend() {
+      loadGhConfig();
+      const cfg = getGhConfig();
+      if (cfg.token) {
+        try {
+          const remote = await fetchFromGitHub(cfg);
+          githubConnected = true;
+          saveLocalRecords(remote.issued_keys);
+          saveLocalRevoked(remote.revoked_keys);
+          setOnline(backendOnline);
+          setGhMsg(`✓ Synced ពី GitHub (${cfg.repo}) — ${remote.issued_keys.length} Keys`);
+          renderTable(remote.issued_keys);
+          return;
+        } catch (e) {
+          githubConnected = false;
+          setGhMsg(`⚠ GitHub Sync: ${e.message}`, true);
+        }
+      }
+      const local = loadLocalRecords();
+      try {
+        const res = await fetch(`${API_BASE}/api/license/admin/list`);
+        if (res.ok) {
+          const data = await res.json();
+          setOnline(true);
+          const merged = data.issued_keys?.length ? data.issued_keys : local;
+          renderTable(merged);
+          return;
+        }
+      } catch { }
+      setOnline(false);
+      renderTable(local);
+    }
+
+    syncFromBackend();
+  </script>
+</body>
+
+</html>
